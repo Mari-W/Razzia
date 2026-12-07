@@ -1,0 +1,114 @@
+/* highlight.js "GitHub Dark" (BSD-3-Clause), scoped to code blocks.
+   The doubled class out-ranks broad `.x *` colour rules from a branding
+   overrides.css (e.g. dark text inside answer buttons), so code keeps its
+   colours wherever it is shown. Generated from highlight.js/styles/github-dark.css. */
+.razzia-code.razzia-code,
+.razzia-code.razzia-code * {
+  color: #c9d1d9;
+  filter: none;
+}
+/*!
+  Theme: GitHub Dark
+  Description: Dark theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-dark
+  Current colors taken from GitHub's CSS
+*/
+.razzia-code.razzia-code .hljs-doctag,
+.razzia-code.razzia-code .hljs-keyword,
+.razzia-code.razzia-code .hljs-meta .hljs-keyword,
+.razzia-code.razzia-code .hljs-template-tag,
+.razzia-code.razzia-code .hljs-template-variable,
+.razzia-code.razzia-code .hljs-type,
+.razzia-code.razzia-code .hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #ff7b72;
+}
+.razzia-code.razzia-code .hljs-title,
+.razzia-code.razzia-code .hljs-title.class_,
+.razzia-code.razzia-code .hljs-title.class_.inherited__,
+.razzia-code.razzia-code .hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #d2a8ff;
+}
+.razzia-code.razzia-code .hljs-attr,
+.razzia-code.razzia-code .hljs-attribute,
+.razzia-code.razzia-code .hljs-literal,
+.razzia-code.razzia-code .hljs-meta,
+.razzia-code.razzia-code .hljs-number,
+.razzia-code.razzia-code .hljs-operator,
+.razzia-code.razzia-code .hljs-variable,
+.razzia-code.razzia-code .hljs-selector-attr,
+.razzia-code.razzia-code .hljs-selector-class,
+.razzia-code.razzia-code .hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #79c0ff;
+}
+.razzia-code.razzia-code .hljs-regexp,
+.razzia-code.razzia-code .hljs-string,
+.razzia-code.razzia-code .hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #a5d6ff;
+}
+.razzia-code.razzia-code .hljs-built_in,
+.razzia-code.razzia-code .hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #ffa657;
+}
+.razzia-code.razzia-code .hljs-comment,
+.razzia-code.razzia-code .hljs-code,
+.razzia-code.razzia-code .hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #8b949e;
+}
+.razzia-code.razzia-code .hljs-name,
+.razzia-code.razzia-code .hljs-quote,
+.razzia-code.razzia-code .hljs-selector-tag,
+.razzia-code.razzia-code .hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #7ee787;
+}
+.razzia-code.razzia-code .hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #c9d1d9;
+}
+.razzia-code.razzia-code .hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #1f6feb;
+  font-weight: bold;
+}
+.razzia-code.razzia-code .hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #f2cc60;
+}
+.razzia-code.razzia-code .hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #c9d1d9;
+  font-style: italic;
+}
+.razzia-code.razzia-code .hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #c9d1d9;
+  font-weight: bold;
+}
+.razzia-code.razzia-code .hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #aff5b4;
+  background-color: #033a16;
+}
+.razzia-code.razzia-code .hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffdcd7;
+  background-color: #67060c;
+}
+.razzia-code.razzia-code .hljs-char.escape_,
+.razzia-code.razzia-code .hljs-link,
+.razzia-code.razzia-code .hljs-params,
+.razzia-code.razzia-code .hljs-property,
+.razzia-code.razzia-code .hljs-punctuation,
+.razzia-code.razzia-code .hljs-tag {
+  /* purposely ignored */
+}

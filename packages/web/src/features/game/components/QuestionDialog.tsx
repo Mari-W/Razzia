@@ -1,3 +1,4 @@
+import Markdown from "@razzia/web/components/Markdown"
 import { MEDIA_TYPES } from "@razzia/common/constants"
 import type {
   QuestionCode as QuestionCodeType,
@@ -45,8 +46,10 @@ const QuestionDialog = ({
           className="data-[state=open]:animate-fade fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 p-4"
         >
           {showQuestion ? (
-            <Dialog.Title className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
-              {question}
+            <Dialog.Title asChild>
+              <Markdown className="w-full max-w-5xl text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
+                {question}
+              </Markdown>
             </Dialog.Title>
           ) : (
             <VisuallyHidden.Root>

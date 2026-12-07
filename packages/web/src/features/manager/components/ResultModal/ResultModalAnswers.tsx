@@ -1,3 +1,4 @@
+import Markdown from "@razzia/web/components/Markdown"
 import {
   MEDIA_TYPES,
   NO_TIME_LIMIT,
@@ -165,9 +166,12 @@ const ResultModalAnswers = () => {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 overflow-hidden px-4 py-3 md:gap-2 md:px-5 md:py-4">
-        <p className="text-md text-foreground mb-1 font-semibold">
+        <Markdown
+          className="text-md text-foreground mb-1 font-semibold"
+          maxCodeFont={12}
+        >
           {questionResult.question}
-        </p>
+        </Markdown>
 
         {questionResult.code?.source && (
           <pre className="mb-1 overflow-x-auto rounded-md bg-black/80 p-3 text-xs text-white">
@@ -209,13 +213,14 @@ const ResultModalAnswers = () => {
                 </div>
               )}
 
-              <span
-                className={clsx("min-w-0 truncate text-sm font-medium", {
+              <Markdown
+                className={clsx("min-w-0 text-sm font-medium", {
                   "text-muted-foreground": !row.color,
                 })}
+                maxCodeFont={12}
               >
                 {row.label}
-              </span>
+              </Markdown>
 
               {result.gameMode !== QUIZZ_MODES.SURVEY && (
                 <div className="shrink-0">

@@ -1,3 +1,6 @@
+import MarkdownTextarea from "@razzia/web/components/forms/MarkdownTextarea"
+import Markdown from "@razzia/web/components/Markdown"
+import { hasMarkdown } from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorTitle"
 import { MAX_ANSWERS, MIN_ANSWERS, QUIZZ_MODES } from "@razzia/common/constants"
 import FieldError from "@razzia/web/components/forms/FieldError"
 import {
@@ -80,7 +83,7 @@ const QuestionEditorAnswers = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3">
         {currentQuestion.answers.map((_, i) => {
           const isSelected = currentQuestion.solutions?.includes(i) ?? false
 
@@ -93,7 +96,7 @@ const QuestionEditorAnswers = () => {
                 <div className="flex flex-col gap-1">
                   <div
                     className={clsx(
-                      "flex items-center gap-3 rounded-2xl px-4 py-6",
+                      "flex min-w-0 items-center gap-3 rounded-2xl px-4 py-6",
                       ANSWERS_COLORS[i],
                       fieldState.invalid && "ring-2 ring-red-500",
                     )}
@@ -102,13 +105,16 @@ const QuestionEditorAnswers = () => {
                       {ANSWERS_LABELS[i]}
                     </span>
                     <div className="flex flex-1 items-center justify-between gap-1.5 drop-shadow-md">
-                      <input
+                      <MarkdownTextarea
                         {...field}
                         aria-invalid={fieldState.invalid}
                         aria-describedby={
                           fieldState.invalid ? `${field.name}-error` : undefined
                         }
-                        className="w-full bg-transparent font-semibold text-white placeholder-white/70 outline-none"
+                        className={clsx(
+                          "w-full bg-transparent font-semibold text-white placeholder-white/70 outline-none",
+                          field.value.includes("\n") && "font-mono text-sm",
+                        )}
                         placeholder={t("quizz:addAnswerPlaceholder")}
                       />
                       {gameMode !== QUIZZ_MODES.SURVEY && SolutionPicker && (
@@ -116,6 +122,17 @@ const QuestionEditorAnswers = () => {
                       )}
                     </div>
                   </div>
+                  {hasMarkdown(field.value) && (
+                    <Markdown
+                      className={clsx(
+                        "rounded-xl px-4 py-2 text-sm font-semibold text-white",
+                        ANSWERS_COLORS[i],
+                      )}
+                      maxCodeFont={13}
+                    >
+                      {field.value}
+                    </Markdown>
+                  )}
                   <FieldError
                     id={`${field.name}-error`}
                     errors={[fieldState.error]}

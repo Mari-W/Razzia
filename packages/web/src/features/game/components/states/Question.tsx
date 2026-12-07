@@ -1,5 +1,6 @@
 import { MEDIA_TYPES } from "@razzia/common/constants"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
+import Markdown from "@razzia/web/components/Markdown"
 import QuestionCode from "@razzia/web/components/QuestionCode"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { useEffect } from "react"
@@ -19,9 +20,12 @@ const Question = ({ data: { question, media, code, cooldown } }: Props) => {
   return (
     <section className="relative mx-auto flex h-full w-full max-w-7xl flex-1 flex-col items-center px-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-5">
-        <h2 className="anim-show text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+        <Markdown
+          heading
+          className="anim-show min-h-0 w-full max-w-5xl text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl"
+        >
           {question}
-        </h2>
+        </Markdown>
 
         {media?.type === MEDIA_TYPES.IMAGE && (
           <img
