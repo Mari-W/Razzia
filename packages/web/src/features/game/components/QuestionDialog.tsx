@@ -47,9 +47,11 @@ const QuestionDialog = ({
         >
           {showQuestion ? (
             <Dialog.Title asChild>
-              <Markdown className="w-full max-w-5xl text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
-                {question}
-              </Markdown>
+              <div className="w-full max-w-5xl">
+                <Markdown className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
+                  {question}
+                </Markdown>
+              </div>
             </Dialog.Title>
           ) : (
             <VisuallyHidden.Root>
