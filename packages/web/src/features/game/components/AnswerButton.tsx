@@ -1,3 +1,4 @@
+import Markdown from "@razzia/web/components/Markdown"
 import clsx from "clsx"
 import { Check, X } from "lucide-react"
 import type { ButtonHTMLAttributes, PropsWithChildren } from "react"
@@ -24,7 +25,7 @@ const AnswerButton = ({
   return (
     <button
       className={clsx(
-        "relative flex rounded-2xl p-4 text-left sm:py-6",
+        "relative flex min-w-0 rounded-2xl p-4 text-left sm:py-6",
         className,
       )}
       {...otherProps}
@@ -40,14 +41,18 @@ const AnswerButton = ({
         >
           {label}
         </span>
-        <p
+        <div
           className={clsx(
-            "col-span-3 row-start-2 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1",
+            "col-span-3 row-start-2 min-w-0 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1",
             large ? "text-lg md:text-2xl" : "text-sm md:text-lg",
           )}
         >
-          {children}
-        </p>
+          {typeof children === "string" ? (
+            <Markdown maxCodeFont={large ? 18 : 14}>{children}</Markdown>
+          ) : (
+            children
+          )}
+        </div>
         {correct !== undefined && (
           <CorrectIcon className="col-start-3 row-start-1 size-4 stroke-6 md:size-6" />
         )}

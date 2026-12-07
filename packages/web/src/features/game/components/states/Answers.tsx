@@ -1,6 +1,7 @@
 import { EVENTS, MEDIA_TYPES, NO_TIME_LIMIT } from "@razzia/common/constants"
 import type { QuestionMediaType } from "@razzia/common/types/game"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
+import Markdown from "@razzia/web/components/Markdown"
 import QuestionCode from "@razzia/web/components/QuestionCode"
 import QuestionMedia from "@razzia/web/components/QuestionMedia"
 import QuestionDialog from "@razzia/web/features/game/components/QuestionDialog"
@@ -130,9 +131,12 @@ const Answers = ({
         </>
       ) : (
         <div className="mx-auto inline-flex h-full min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5">
-          <h2 className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+          <Markdown
+            heading
+            className="min-h-0 w-full max-w-5xl text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl"
+          >
             {question}
-          </h2>
+          </Markdown>
 
           {showMediaInPopup ? (
             <QuestionDialog

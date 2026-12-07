@@ -1,4 +1,5 @@
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
+import Markdown from "@razzia/web/components/Markdown"
 import QuestionCode from "@razzia/web/components/QuestionCode"
 import AnswerButton from "@razzia/web/features/game/components/AnswerButton"
 import AnswerNote from "@razzia/web/features/game/components/AnswerNote"
@@ -55,9 +56,12 @@ const Responses = ({ data }: Props) => {
   if (ResponsesComponent) {
     return (
       <div className="flex h-full flex-1 flex-col items-center justify-center gap-8 pb-4">
-        <h2 className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+        <Markdown
+          heading
+          className="min-h-0 w-full max-w-5xl text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl"
+        >
           {question}
-        </h2>
+        </Markdown>
         <QuestionCode code={code} />
         <ResponsesComponent data={data} />
         <AnswerNote note={note} />
@@ -68,9 +72,12 @@ const Responses = ({ data }: Props) => {
   return (
     <div className="flex h-full flex-1 flex-col justify-between">
       <div className="mx-auto inline-flex h-full w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5">
-        <h2 className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+        <Markdown
+          heading
+          className="min-h-0 w-full max-w-5xl text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl"
+        >
           {question}
-        </h2>
+        </Markdown>
         <QuestionCode code={code} />
 
         <div
